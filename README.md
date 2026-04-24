@@ -34,12 +34,12 @@ npm install
 node server/server.js
 ```
 
-The server runs on `https://port-3000--main--WORKSPACENAME--admin.ROPESBASEDOMAIN`.
+The server runs on `https://port-3000--main--rewrap-coveting--admin.ropeshq.com`.
 
 In a second terminal, run the Newman test collection directly:
 
 ```bash
-npx newman run tests/autotrack_collection.json --env-var "baseUrl=http://localhost:3000"
+npx newman run tests/autotrack_collection.json --env-var "baseUrl=https://port-3000--main--rewrap-coveting--admin.ropeshq.com"
 ```
 
 Or run the full Jest test suite:

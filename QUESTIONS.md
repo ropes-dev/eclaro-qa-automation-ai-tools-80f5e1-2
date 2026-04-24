@@ -20,8 +20,7 @@ Describe what makes this test brittle and hard to maintain. How would you refact
 
 **Answer:**
 
-[Write answer here, double click here to edit]
-
+One of the things that makes this test brittle hard to maintain is that it uses specific XPath to find the element and once the values of these XPaths change it will cause a failed script since the script won't be able to find the element. I would suggest using element IDs and functions like findElementById instead of by xpath.
 ---
 
 ## Question 2 — Agentic AI
@@ -30,4 +29,4 @@ Your team is evaluating an AI-assisted testing tool to reduce maintenance overhe
 
 **Answer:**
 
-[Write answer here, double click here to edit]
+One of the benefits is that it uses POM and has centrlized chnges that can change multiple scripts at once. One of the risks of using Agentic AI, just like mentioned is the "self-healed" locators become too dynamic nd would silently interact with wrong elements. 

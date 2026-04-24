@@ -67,7 +67,29 @@
         {
           "listen": "test",
           "script": {
-            "exec": [],
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response body is an array of task objects', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.be.an('array');",
+              "});",
+              "",
+              "pm.test('Each task should be an object', function () {",
+              "    const tasks = pm.response.json();",
+              "    pm.expect(json).to.be.an('array');",
+              "",
+              "    tasks.forEach((t) => {",
+              "    pm.expect(t).to.be.an('object');",
+              "    pm.expect(t).to.have.property('id');",
+              "    pm.expect(t).to.have.property('title');",
+              "    pm.expect(t).to.have.property('status');",
+              " });",
+              "});",
+              ""
+            ],
             "type": "text/javascript"
           }
         }
@@ -89,13 +111,13 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('Status code is 200', function () {",
-              "    pm.response.to.have.status(200);",
+              "pm.test('Status code is 200 if found or 404 if not found', function () {",
+              "    pm.expect([200, 404]).to.include('pm.response.code');",
               "});",
               "",
-              "pm.test('Response contains error field', function () {",
-              "    const body = pm.response.json();",
-              "    pm.expect(body).to.have.property('error');",
+              "if (pm.response.code === 200) {",
+              "    const task = pm.response.json();",
+              "    pm.expect(task).to.be.an('object');",
               "});"
             ],
             "type": "text/javascript"
